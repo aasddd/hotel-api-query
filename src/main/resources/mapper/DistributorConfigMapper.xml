@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ceekee.hotel.query.mapper.DistributorConfigMapper">
+    <select id="getDistributorConfigV2" resultType="com.ceekee.hotel.query.entity.DistributorConfig">
+        select DId,
+               Name,
+               PartnerId,
+               Account,
+               Secret,
+               EncryptKey,
+               RefId,
+               IsValid,
+               Creator,
+               CreateDate,
+               UpdateName,
+               UpdateDate,
+               IsSettingPrice,
+               IsPush,
+               PlatId,
+               ExternalCId
+        from DistributorConfig
+        where PartnerId = #{partnerId}
+    </select>
+</mapper>

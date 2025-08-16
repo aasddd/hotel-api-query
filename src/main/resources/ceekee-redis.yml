@@ -1,0 +1,14 @@
+ceekee:
+  redis:
+    commonCache:
+      database: 0
+      host: mw-proxy.ceekeecloud.com
+      port: 16402
+      password: CeeKee123
+      timeout: 60000
+      lettuce:
+        pool:
+          min-idle: 0
+          max-wait: -1
+          max-active: 20
+          max-idle: 8

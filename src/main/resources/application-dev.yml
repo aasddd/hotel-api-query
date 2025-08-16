@@ -1,0 +1,51 @@
+apollo:
+  config:
+    enabled: false
+  bootstrap:
+    enabled: false
+server:
+  port: 16080
+  servlet:
+    context-path: /hotel-api-query
+
+spring:
+  application:
+    name: hotel-api-query
+  config:
+    import: classpath:ceekee-datasource.yml, classpath:ceekee-redis.yml
+  elasticsearch:
+    rest:
+      uris: ["mw-proxy.ceekeecloud.com:9200"]
+      username: admin
+      password: fzncWx5@kc99
+    
+#rocketmq:
+#  name-server: localhost:9876
+#  producer:
+#    group: hotel-query-producer-group
+
+logging:
+  level:
+    com.ceekee.hotel.query: debug
+
+api:
+  common:
+    url: http://testonline.ceekee.com:8085/commonApi/api/
+  external:
+    url: https://tripwise-uat.ceekeeapi.com/hotel-external/
+  hotel-ebk:
+    url: https://uat.ceekeeapi.com/tripwise/hotel-ebk-api/
+  supplier-direct-api:
+    url: https://tripwise-uat.ceekeeapi.com/supplier-direct-api/
+SearchLocalInDays: 7
+
+elasticsearch:
+  hotel:
+    index: hotelsearch
+
+ceekee-dl:
+  ds: ceekee-distribution,ceekee-b2b-hotelorder
+  primary: ceekee-distribution
+  shardingsphere:
+    enabled: false
+  redis: commonCache

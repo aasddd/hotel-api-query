@@ -1,0 +1,16 @@
+ceekee:
+  datasource:
+    ceekee-distribution:
+      url: jdbc:sqlserver://mw-proxy.ceekeecloud.com:31433; DatabaseName=CeeKee_Distribution
+      username: tripwise_search
+      password: WG49!Yl54rEt@9L6xlwJ
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      hikari:
+        max-lifetime: 900000
+        connection-timeout: 3000
+        maximum-pool-size: 20
+        minimum-idle: 5
+        idle-timeout: 300000
+        connection-test-query: select 1
+
+
